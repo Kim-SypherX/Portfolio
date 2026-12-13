@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kim Josaphat YARGA — Développeur Full Stack & CEO de QUANTIS</title>
+  <title>Kim Josaphat YARGA — Développeur Full Stack & Creative Technologist</title>
   <meta name="description"
-    content="Portfolio de Kim Josaphat YARGA, développeur Full Stack et Creative Technologist à Bobo-Dioulasso (Burkina Faso). Spring Boot, React, Node.js, Flutter, IA locale, Three.js et vision par ordinateur.">
+    content="Portfolio de Kim Josaphat YARGA, développeur Full Stack & Creative Technologist (GMT/UTC+0). Next.js, TypeScript, Spring Boot, Supabase, Flutter, IA locale, Three.js et vision par ordinateur.">
   <meta name="author" content="Yempounti Kim Josaphat Geoffroi YARGA">
   <meta name="theme-color" content="#05060b">
-  <meta property="og:title" content="Kim Josaphat YARGA — Développeur Full Stack & Creative Technologist">
+  <meta property="og:title" content="Kim Josaphat YARGA — Full-Stack Software Engineer & Creative Technologist">
   <meta property="og:description"
-    content="Plateformes full stack, assistants IA locaux, expériences 3D et vision par ordinateur.">
+    content="Production full-stack platforms, 3D SaaS, Supabase PWAs, local AI agents & in-browser computer vision demos. Open to Remote Worldwide (UTC+0).">
   <meta property="og:image" content="assets/img/profile.jpg">
   <meta property="og:type" content="website">
   <link rel="icon"
@@ -36,7 +36,7 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <a class="skip-link" href="#main" data-i18n="skip_link">Aller au contenu</a>
 
   <!-- ===== LOADER ===== -->
   <div class="loader" id="loader" aria-hidden="true">
@@ -58,19 +58,23 @@
   <header class="nav" id="nav">
     <a href="#hero" class="nav__logo" id="nav-logo" aria-label="Accueil">KY<span>.</span></a>
     <nav class="nav__links" id="nav-links" aria-label="Navigation principale">
-      <a href="#about" data-link>À propos</a>
-      <a href="#experience" data-link>Parcours</a>
-      <a href="#projects" data-link>Projets</a>
-      <a href="#lab" data-link>Lab</a>
-      <a href="#skills" data-link>Stack</a>
-      <a href="#certifications" data-link>Certifications</a>
-      <a href="#contact" data-link>Contact</a>
+      <a href="#about" data-link data-i18n="nav_about">À propos</a>
+      <a href="#experience" data-link data-i18n="nav_exp">Parcours</a>
+      <a href="#projects" data-link data-i18n="nav_projects">Projets</a>
+      <a href="#lab" data-link data-i18n="nav_lab">Lab</a>
+      <a href="#skills" data-link data-i18n="nav_skills">Stack</a>
+      <a href="#certifications" data-link data-i18n="nav_certs">Certifications</a>
+      <a href="#contact" data-link data-i18n="nav_contact">Contact</a>
     </nav>
     <div class="nav__actions">
+      <div class="lang-switch" role="group" aria-label="Language / Langue">
+        <button class="lang-switch__btn is-active" type="button" id="lang-fr" data-lang="fr" aria-pressed="true">FR</button>
+        <button class="lang-switch__btn" type="button" id="lang-en" data-lang="en" aria-pressed="false">EN</button>
+      </div>
       <a href="assets/docs/CV-Kim-Josaphat-YARGA.pdf" class="btn btn--ghost btn--sm" id="nav-cv" download data-magnetic>
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" />
-        </svg>CV
+        </svg><span id="nav-cv-text" data-i18n="nav_cv_label">CV</span>
       </a>
       <button class="nav__burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false"
         aria-controls="nav-links"><span></span><span></span></button>
@@ -83,32 +87,29 @@
       <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
       <div class="hero__grid" aria-hidden="true"></div>
       <div class="container hero__content">
-        <p class="eyebrow hero__eyebrow" data-reveal><span class="pulse-dot"></span>Disponible pour missions ·
-          Bobo-Dioulasso, Burkina Faso</p>
+        <p class="eyebrow hero__eyebrow" data-reveal data-i18n-html="hero_eyebrow"><span class="pulse-dot"></span>Disponible en Full Remote · GMT / UTC+0 · Bobo-Dioulasso, Burkina Faso</p>
         <h1 class="hero__title" id="hero-title">
           <span class="line" data-split>Kim Josaphat</span>
           <span class="line line--grad" data-split>YARGA</span>
         </h1>
         <p class="hero__role" data-reveal>
-          Je conçois des <span class="rotator" id="role-rotator" aria-live="polite">plateformes full stack</span><span
+          <span data-i18n="hero_role_prefix">Je conçois des </span><span class="rotator" id="role-rotator" aria-live="polite">plateformes full stack</span><span
             class="caret" aria-hidden="true"></span>
         </p>
-        <p class="hero__lead" data-reveal>Développeur Full Stack &amp; Creative Technologist, co-fondateur et CEO de
-          <strong>QUANTIS</strong>. Je transforme des idées ambitieuses en produits robustes : backends Spring Boot
-          &amp; Node.js, apps Flutter, IA locale et expériences 3D temps réel.</p>
+        <p class="hero__lead" data-reveal data-i18n-html="hero_lead">Développeur Full Stack &amp; Creative Technologist, co-fondateur et Lead Engineer chez <strong>QUANTIS</strong>. Je transforme des idées ambitieuses en produits en production : Next.js &amp; TypeScript, Spring Boot, Supabase, apps Flutter, IA locale et expériences 3D temps réel.</p>
         <div class="hero__ctas" data-reveal>
-          <a href="#projects" class="btn btn--primary" id="hero-cta-projects" data-magnetic>Explorer mes projets
+          <a href="#projects" class="btn btn--primary" id="hero-cta-projects" data-magnetic><span data-i18n="hero_cta_projects">Explorer mes projets</span>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14m0 0-6-6m6 6-6 6" />
             </svg></a>
-          <a href="#contact" class="btn btn--ghost" id="hero-cta-contact" data-magnetic>Me contacter</a>
+          <a href="#contact" class="btn btn--ghost" id="hero-cta-contact" data-magnetic data-i18n="hero_cta_contact">Me contacter</a>
         </div>
       </div>
 
       <aside class="hero__status glass" data-reveal aria-label="Statut actuel">
-        <div class="hero__status-row"><span class="pulse-dot"></span><span class="mono">STATUT · EN LIGNE</span></div>
-        <p><strong>CEO @ QUANTIS</strong><br><span class="muted">Backend Dev @ JAVEROO</span></p>
-        <div class="hero__status-tags"><span>Spring Boot</span><span>Flutter</span><span>IA</span></div>
+        <div class="hero__status-row"><span class="pulse-dot"></span><span class="mono" data-i18n="hero_status_badge">OPEN TO REMOTE · UTC+0</span></div>
+        <p data-i18n-html="hero_status_roles"><strong>Lead Engineer @ QUANTIS</strong><br><span class="muted">Full-Stack Dev @ JAVEROO</span></p>
+        <div class="hero__status-tags"><span>Next.js</span><span>Spring Boot</span><span>Supabase</span><span>AI/3D</span></div>
       </aside>
 
       <a href="#about" class="hero__scroll" id="hero-scroll" aria-label="Défiler vers la suite"><span></span></a>
@@ -117,12 +118,8 @@
     <!-- ===== MARQUEE ===== -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee__track">
-        <span>Spring
-          Boot</span><i>✦</i><span>Next.js</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Three.js</span><i>✦</i><span>MediaPipe</span><i>✦</i><span>Django</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>WebRTC</span><i>✦</i><span>Ollama
-          · LLM</span><i>✦</i>
-        <span>Spring
-          Boot</span><i>✦</i><span>Next.js</span><i>✦</i><span>React</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Node.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Three.js</span><i>✦</i><span>MediaPipe</span><i>✦</i><span>Django</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>WebRTC</span><i>✦</i><span>Ollama
-          · LLM</span><i>✦</i>
+        <span>Spring Boot</span><i>✦</i><span>Next.js</span><i>✦</i><span>React 19</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Supabase</span><i>✦</i><span>Node.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Three.js</span><i>✦</i><span>MediaPipe</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>WebRTC</span><i>✦</i><span>Ollama · LLM</span><i>✦</i>
+        <span>Spring Boot</span><i>✦</i><span>Next.js</span><i>✦</i><span>React 19</span><i>✦</i><span>TypeScript</span><i>✦</i><span>Supabase</span><i>✦</i><span>Node.js</span><i>✦</i><span>Flutter</span><i>✦</i><span>Kotlin</span><i>✦</i><span>Three.js</span><i>✦</i><span>MediaPipe</span><i>✦</i><span>FastAPI</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Docker</span><i>✦</i><span>WebRTC</span><i>✦</i><span>Ollama · LLM</span><i>✦</i>
       </div>
     </div>
 
@@ -130,30 +127,24 @@
     <section class="section about" id="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow" data-reveal>01 — À propos</p>
-          <h2 class="section__title" id="about-title" data-split>Je ne me contente pas d'écrire du code.<br><em>Je
-              construis.</em></h2>
+          <p class="eyebrow" data-reveal data-i18n="about_eyebrow">01 — À propos</p>
+          <h2 class="section__title" id="about-title" data-split data-i18n-html="about_title">Je ne me contente pas d'écrire du code.<br><em>Je construis.</em></h2>
         </header>
         <div class="about__grid">
           <div class="about__text" data-reveal>
-            <p class="lead">Étudiant en Licence 3 Informatique à l'<strong>ESI de Bobo-Dioulasso</strong>, je conçois
-              des plateformes complètes de bout en bout : architecture, API, interfaces web &amp; mobile, déploiement.
-            </p>
-            <p>Mon terrain de jeu : intégrer l'<strong>intelligence artificielle</strong> (MediaPipe, TensorFlow.js, LLM
-              locaux), la <strong>communication temps réel</strong> (Socket.IO, WebSocket, VoIP SIP / WebRTC) et la <strong>3D</strong>
-              dans des produits utiles. En juillet 2026, j'ai co-fondé <strong>QUANTIS</strong>, une startup
-              d'ingénierie logicielle qui digitalise les entreprises du Burkina Faso.</p>
-            <blockquote class="quote">« Je construis, j'expérimente et j'améliore. »</blockquote>
+            <p class="lead" data-i18n-html="about_lead">Diplômé d'une Licence en Informatique (ISI) à l'<strong>ESI de Bobo-Dioulasso</strong> (juillet 2026), je conçois des plateformes complètes de bout en bout : architecture, API, interfaces web &amp; mobile, déploiement.</p>
+            <p data-i18n-html="about_body">Mon terrain de jeu : intégrer l'<strong>intelligence artificielle</strong> (MediaPipe, TensorFlow.js, LLM locaux), la <strong>communication temps réel</strong> (Socket.IO, WebSocket, VoIP SIP / WebRTC) et la <strong>3D</strong> dans des produits utiles. En juillet 2026, j'ai co-fondé <strong>QUANTIS</strong>, un studio d'ingénierie logicielle ayant déjà mis en production 4 plateformes web, ERP, SaaS 3D et PWA.</p>
+            <blockquote class="quote" data-i18n="about_quote">« Je construis, j'expérimente et j'améliore. »</blockquote>
           </div>
           <ul class="about__stats" role="list">
-            <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="17">0</span><span
-                class="stat__plus">+</span><span class="stat__label">Projets réalisés</span></li>
+            <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="18">0</span><span
+                class="stat__plus">+</span><span class="stat__label" data-i18n="stat_projects">Projets réalisés</span></li>
             <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="16">0</span><span
-                class="stat__label">Certifications</span></li>
-            <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="25">0</span><span
-                class="stat__plus">+</span><span class="stat__label">Technologies maîtrisées</span></li>
+                class="stat__label" data-i18n="stat_certs">Certifications</span></li>
+            <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="28">0</span><span
+                class="stat__plus">+</span><span class="stat__label" data-i18n="stat_techs">Technologies maîtrisées</span></li>
             <li class="stat glass" data-reveal data-tilt><span class="stat__num" data-count="3">0</span><span
-                class="stat__label">Structures pro (startup, agence, stage)</span></li>
+                class="stat__label" data-i18n="stat_orgs">Structures pro (startup, agence, stage)</span></li>
           </ul>
         </div>
         <div class="pillars">
@@ -162,24 +153,24 @@
                 <path d="M4 7h16M4 12h16M4 17h10" />
                 <circle cx="19" cy="17" r="2" />
               </svg></div>
-            <h3>Full Stack robuste</h3>
-            <p>Spring Boot, Node.js, Django · API REST sécurisées JWT · PostgreSQL / MySQL · Docker &amp; AWS.</p>
+            <h3 data-i18n="pillar1_title">Full Stack robuste</h3>
+            <p data-i18n-html="pillar1_desc">Next.js / TypeScript, Spring Boot, Node.js, FastAPI · PostgreSQL RLS / Supabase · Docker &amp; AWS.</p>
           </article>
           <article class="pillar glass" data-reveal data-tilt>
             <div class="pillar__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="12" r="3" />
                 <path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M5 19l3-3m8-8 3-3" />
               </svg></div>
-            <h3>IA &amp; Vision</h3>
-            <p>Assistants LLM locaux (Ollama), hand &amp; pose tracking MediaPipe, ML appliqué au trading.</p>
+            <h3 data-i18n-html="pillar2_title">IA &amp; Vision</h3>
+            <p data-i18n-html="pillar2_desc">Assistants LLM locaux (Ollama), hand &amp; pose tracking MediaPipe, ML appliqué au trading.</p>
           </article>
           <article class="pillar glass" data-reveal data-tilt>
             <div class="pillar__icon"><svg viewBox="0 0 24 24" aria-hidden="true">
                 <path d="m12 2 9 5v10l-9 5-9-5V7z" />
                 <path d="m3 7 9 5 9-5M12 12v10" />
               </svg></div>
-            <h3>3D &amp; Mobile</h3>
-            <p>Expériences WebGL Three.js, apps Flutter multi-plateformes (Web, Desktop, Android), React Native.</p>
+            <h3 data-i18n-html="pillar3_title">3D &amp; Mobile</h3>
+            <p data-i18n-html="pillar3_desc">Expériences WebGL Three.js, apps Flutter multi-plateformes (Web, Desktop, Android), Kotlin &amp; PWA.</p>
           </article>
         </div>
       </div>
@@ -189,60 +180,58 @@
     <section class="section experience" id="experience" aria-labelledby="exp-title">
       <div class="container">
         <header class="section__head">
-          <p class="eyebrow" data-reveal>02 — Parcours</p>
-          <h2 class="section__title" id="exp-title" data-split>Expérience &amp; formation</h2>
+          <p class="eyebrow" data-reveal data-i18n="exp_eyebrow">02 — Parcours</p>
+          <h2 class="section__title" id="exp-title" data-split data-i18n-html="exp_title">Expérience &amp; formation</h2>
         </header>
         <ol class="timeline" id="timeline">
           <li class="timeline__line" aria-hidden="true"><span id="timeline-fill"></span></li>
           <li class="tl-item" data-reveal>
             <div class="tl-item__dot"></div>
             <div class="tl-item__card glass" data-tilt>
-              <span class="tl-item__date mono">Juil. 2026 — Présent</span>
-              <h3>Co-fondateur &amp; CEO — <span class="grad-text">QUANTIS</span></h3>
-              <p class="muted">Startup tech &amp; ingénierie logicielle · Bobo-Dioulasso</p>
+              <span class="tl-item__date mono" data-i18n="exp1_date">Juil. 2026 — Présent</span>
+              <h3 data-i18n-html="exp1_role">Co-fondateur &amp; Lead Développeur Full Stack — <span class="grad-text">QUANTIS</span></h3>
+              <p class="muted" data-i18n="exp1_meta">Studio d'ingénierie logicielle · Bobo-Dioulasso · Disponible en Full Remote</p>
               <ul>
-                <li>Signature du pacte des 3 fondateurs, définition de la vision et des 7 principes</li>
-                <li>Lancement de <a href="https://stock.quantisbf.com" target="_blank" rel="noopener" class="tl-link">Quantis-Stock</a> (ERP Spring Boot + Flutter) et du site <a href="https://quantisbf.com" target="_blank" rel="noopener" class="tl-link">quantisbf.com</a></li>
-                <li>Conception de Quantis Atrium (plateforme SaaS 3D pour hôtels et restaurants : visites 360°, glTF, QR menu)</li>
-                <li>Développement de Quantis-Phone : téléphonie VoIP d'entreprise (Asterisk, WebRTC, Android)</li>
-                <li>Offre : apps mobiles, ERP, web, réseaux, intégration d'IA</li>
+                <li data-i18n-html="exp1_li1">Mise en production de <a href="https://stock.quantisbf.com" target="_blank" rel="noopener" class="tl-link">Quantis-Stock</a> (ERP Java 21 / Spring Boot 4 + Flutter offline-first) et de <a href="https://quantisbf.com" target="_blank" rel="noopener" class="tl-link">quantisbf.com</a></li>
+                <li data-i18n-html="exp1_li2">Lancement de <a href="https://atrium.quantisbf.com" target="_blank" rel="noopener" class="tl-link">Quantis Atrium</a> (SaaS 3D hôtels/restaurants : visites 360°, glTF, menu QR, PostgreSQL RLS)</li>
+                <li data-i18n-html="exp1_li3">Lancement de <a href="https://zeroexcuse.quantisbf.com" target="_blank" rel="noopener" class="tl-link">Zero Excuse</a> (PWA fitness gamifiée en React 19, TypeScript, Supabase &amp; Tailwind v4)</li>
+                <li data-i18n-html="exp1_li4">Développement de Quantis-Phone : téléphonie VoIP d'entreprise (Asterisk, LiveKit SFU, WebRTC, Kotlin Android 15)</li>
               </ul>
             </div>
           </li>
           <li class="tl-item" data-reveal>
             <div class="tl-item__dot"></div>
             <div class="tl-item__card glass" data-tilt>
-              <span class="tl-item__date mono">2026 — Présent</span>
-              <h3>Développeur Backend — JAVEROO</h3>
-              <p class="muted">Agence digitale · Bobo-Dioulasso</p>
+              <span class="tl-item__date mono" data-i18n="exp2_date">Fév. 2026 — Présent</span>
+              <h3 data-i18n-html="exp2_role">Développeur Backend &amp; Full Stack — JAVEROO</h3>
+              <p class="muted" data-i18n="exp2_meta">Agence digitale · Remote / Hybride · Équipe de 6 experts</p>
               <ul>
-                <li>Développement et mise en ligne de <a href="https://evenement.javeroo.com" target="_blank" rel="noopener" class="tl-link">evenement.javeroo.com</a> (billetterie &amp; votes UEMOA, Mobile Money, scan QR hors-ligne)</li>
-                <li>Site vitrine premium avec Three.js, GSAP et animations avancées</li>
-                <li>Solutions e-commerce et sites web pour PME burkinabè</li>
-                <li>Collaboration au sein d'une équipe de 6 experts</li>
+                <li data-i18n-html="exp2_li1">Développement et mise en ligne de <a href="https://evenement.javeroo.com" target="_blank" rel="noopener" class="tl-link">evenement.javeroo.com</a> (billetterie &amp; votes 8 pays UEMOA, Mobile Money, PWA scan QR hors-ligne)</li>
+                <li data-i18n-html="exp2_li2">Site vitrine premium <a href="https://www.javeroo.com" target="_blank" rel="noopener" class="tl-link">javeroo.com</a> avec Three.js, GSAP et animations avancées</li>
+                <li data-i18n-html="exp2_li3">Solutions e-commerce et plateformes web pour PME ouest-africaines</li>
               </ul>
             </div>
           </li>
           <li class="tl-item" data-reveal>
             <div class="tl-item__dot"></div>
             <div class="tl-item__card glass" data-tilt>
-              <span class="tl-item__date mono">Fév. 2026 — Mai 2026</span>
-              <h3>Stagiaire Développeur — Nafa Vision</h3>
-              <p class="muted">Société de services digitaux · Stage de fin de cycle</p>
+              <span class="tl-item__date mono" data-i18n="exp3_date">Fév. 2026 — Juin 2026</span>
+              <h3 data-i18n="exp3_role">Stagiaire Développeur Full Stack — Nafa Vision / Nafa Transfert</h3>
+              <p class="muted" data-i18n="exp3_meta">Société de services digitaux · Stage de fin de cycle en production</p>
               <ul>
-                <li>Développement d'applications professionnelles en production réelle</li>
-                <li>Architectures logicielles, déploiements et travail en équipe</li>
+                <li data-i18n="exp3_li1">Conception de Nafa WiFi Zone : monétisation de hotspots MikroTik (WireGuard, RADIUS, Flutter Web/Linux/Android + Node.js/Prisma)</li>
+                <li data-i18n="exp3_li2">Développement d'APIs sécurisées (JWT, RBAC) et déploiements en production réelle</li>
               </ul>
             </div>
           </li>
           <li class="tl-item" data-reveal>
             <div class="tl-item__dot tl-item__dot--edu"></div>
             <div class="tl-item__card glass" data-tilt>
-              <span class="tl-item__date mono">2023 — Présent</span>
-              <h3>Licence en Informatique (L3)</h3>
-              <p class="muted">École Supérieure d'Informatique (ESI) · Bobo-Dioulasso</p>
+              <span class="tl-item__date mono" data-i18n="edu_date">2023 — Juil. 2026</span>
+              <h3 data-i18n="edu_role">Licence en Informatique — Ingénierie des Systèmes d'Information (ISI)</h3>
+              <p class="muted" data-i18n="edu_meta">École Supérieure d'Informatique (ESI) · Université Nazi Boni, Bobo-Dioulasso</p>
               <ul>
-                <li>Spécialisation développement logiciel &amp; systèmes d'information</li>
+                <li data-i18n-html="edu_li1">Diplômé en juillet 2026 · Moyenne 13,68/20 (Mention Assez Bien) · Spécialisation génie logiciel &amp; SI</li>
               </ul>
             </div>
           </li>
@@ -255,20 +244,19 @@
       <div class="container">
         <header class="section__head section__head--row">
           <div>
-            <p class="eyebrow" data-reveal>03 — Projets</p>
-            <h2 class="section__title" id="projects-title" data-split>Ce que j'ai construit</h2>
+            <p class="eyebrow" data-reveal data-i18n="proj_eyebrow">03 — Projets</p>
+            <h2 class="section__title" id="projects-title" data-split data-i18n="proj_title">Ce que j'ai construit</h2>
           </div>
-          <p class="section__sub" data-reveal>Une sélection de produits réels : de l'assistant IA qui tourne sur ma
-            machine au jeu 3D piloté à mains nues.</p>
+          <p class="section__sub" data-reveal data-i18n="proj_sub">Une sélection de produits réels en production : plateformes UEMOA, SaaS 3D, PWA Supabase, assistant IA local et jeu 3D piloté à mains nues.</p>
         </header>
         <div class="featured" id="featured-projects"></div>
 
         <div class="more">
           <div class="more__head" data-reveal>
-            <h3 class="more__title">Autres réalisations</h3>
+            <h3 class="more__title" data-i18n="proj_more">Autres réalisations</h3>
             <div class="filters" role="group" aria-label="Filtrer les projets">
-              <button class="filter is-active" id="filter-all" data-filter="all" aria-pressed="true">Tous</button>
-              <button class="filter" id="filter-ia" data-filter="ia" aria-pressed="false">IA</button>
+              <button class="filter is-active" id="filter-all" data-filter="all" aria-pressed="true" data-i18n="filter_all">Tous</button>
+              <button class="filter" id="filter-ia" data-filter="ia" aria-pressed="false" data-i18n="filter_ia">IA</button>
               <button class="filter" id="filter-web" data-filter="web" aria-pressed="false">Web</button>
               <button class="filter" id="filter-mobile" data-filter="mobile" aria-pressed="false">Mobile</button>
               <button class="filter" id="filter-backend" data-filter="backend" aria-pressed="false">Backend</button>
@@ -286,12 +274,10 @@
       <div class="container">
         <header class="section__head section__head--row">
           <div>
-            <p class="eyebrow" data-reveal>04 — Lab interactif</p>
-            <h2 class="section__title" id="lab-title" data-split>Ne me croyez pas.<br><em>Testez en direct.</em></h2>
+            <p class="eyebrow" data-reveal data-i18n="lab_eyebrow">04 — Lab interactif</p>
+            <h2 class="section__title" id="lab-title" data-split data-i18n-html="lab_title">Ne me croyez pas.<br><em>Testez en direct.</em></h2>
           </div>
-          <p class="section__sub" data-reveal>Trois expériences de vision par ordinateur qui tournent entièrement dans votre
-            navigateur : activez la webcam et pilotez-les avec votre corps. Aucune image ne quitte votre
-            appareil.</p>
+          <p class="section__sub" data-reveal data-i18n="lab_sub">Trois expériences de vision par ordinateur qui tournent entièrement dans votre navigateur : activez la webcam et pilotez-les avec votre corps. Aucune image ne quitte votre appareil.</p>
         </header>
 
         <div class="lab__grid">
@@ -299,21 +285,20 @@
             <div class="lab-card__media">
               <img src="assets/lab/naruto-poster.webp" alt="Effets Rasengan et Chidori" width="1200" height="450"
                 loading="lazy" decoding="async">
-              <span class="lab-card__live"><i></i>Live · Webcam</span>
-              <span class="lab-card__tech mono">MediaPipe Hands · 21 points / main</span>
+              <span class="lab-card__live"><i></i><span data-i18n="lab_live_cam">Live · Webcam</span></span>
+              <span class="lab-card__tech mono">MediaPipe Hands · 21 landmarks</span>
             </div>
             <div class="lab-card__body">
-              <p class="lab-card__kicker">Hand tracking temps réel</p>
+              <p class="lab-card__kicker" data-i18n="lab_naruto_kicker">Hand tracking temps réel</p>
               <h3 class="lab-card__title" id="lab-naruto-title">Naruto — Rasengan &amp; Chidori</h3>
-              <p class="lab-card__desc">Ouvrez la main droite pour faire tourner un Rasengan, la gauche pour le Chidori de
-                Sasuke. Les effets suivent vos mains et se chargent selon votre geste.</p>
+              <p class="lab-card__desc" data-i18n="lab_naruto_desc">Ouvrez la main droite pour faire tourner un Rasengan, la gauche pour le Chidori de Sasuke. Les effets suivent vos mains et se chargent selon votre geste.</p>
               <ol class="lab-card__steps">
-                <li><b>1</b>Autorisez la webcam</li>
-                <li><b>2</b>Montrez vos mains</li>
-                <li><b>3</b>Ouvrez la main ✋</li>
+                <li data-i18n-html="lab_naruto_s1"><b>1</b>Autorisez la webcam</li>
+                <li data-i18n-html="lab_naruto_s2"><b>2</b>Montrez vos mains</li>
+                <li data-i18n-html="lab_naruto_s3"><b>3</b>Ouvrez la main ✋</li>
               </ol>
               <button class="btn btn--primary" type="button" data-lab="naruto" id="lab-launch-naruto" data-magnetic>
-                Lancer la démo
+                <span data-i18n="lab_launch">Lancer la démo</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 5l12 7-12 7z" />
                 </svg>
@@ -325,21 +310,20 @@
             <div class="lab-card__media">
               <img src="assets/lab/dbz-poster.webp" alt="Goku lançant un Kamehameha" width="708" height="531"
                 loading="lazy" decoding="async">
-              <span class="lab-card__live"><i></i>Live · Webcam</span>
-              <span class="lab-card__tech mono">MediaPipe Pose · 33 points du corps</span>
+              <span class="lab-card__live"><i></i><span data-i18n="lab_live_cam">Live · Webcam</span></span>
+              <span class="lab-card__tech mono">MediaPipe Pose · 33 landmarks</span>
             </div>
             <div class="lab-card__body">
-              <p class="lab-card__kicker">Pose tracking · angles 3D des bras</p>
+              <p class="lab-card__kicker" data-i18n="lab_dbz_kicker">Pose tracking · angles 3D des bras</p>
               <h3 class="lab-card__title" id="lab-dbz-title">Dragon Ball Z — Kamehameha</h3>
-              <p class="lab-card__desc">Rapprochez vos poignets pour concentrer le ki, puis tendez les bras pour lancer le
-                Kamehameha. La direction du rayon suit la position de vos mains.</p>
+              <p class="lab-card__desc" data-i18n="lab_dbz_desc">Rapprochez vos poignets pour concentrer le ki, puis tendez les bras pour lancer le Kamehameha. La direction du rayon suit la position de vos mains.</p>
               <ol class="lab-card__steps">
-                <li><b>1</b>Reculez un peu</li>
-                <li><b>2</b>Poignets joints</li>
-                <li><b>3</b>Bras tendus 💥</li>
+                <li data-i18n-html="lab_dbz_s1"><b>1</b>Reculez un peu</li>
+                <li data-i18n-html="lab_dbz_s2"><b>2</b>Poignets joints</li>
+                <li data-i18n-html="lab_dbz_s3"><b>3</b>Bras tendus 💥</li>
               </ol>
               <button class="btn btn--primary" type="button" data-lab="dbz" id="lab-launch-dbz" data-magnetic>
-                Lancer la démo
+                <span data-i18n="lab_launch">Lancer la démo</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 5l12 7-12 7z" />
                 </svg>
@@ -351,23 +335,21 @@
             <div class="lab-card__media">
               <img src="assets/projects/virtual-car-game.webp" alt="Virtual Car Game : course 3D pilotée à la main"
                 width="1200" height="896" loading="lazy" decoding="async">
-              <span class="lab-card__live"><i></i>Jeu complet · Webcam ou clavier</span>
+              <span class="lab-card__live"><i></i><span data-i18n="lab_live_game">Jeu complet · Webcam ou clavier</span></span>
               <span class="lab-card__tech mono">Three.js · MediaPipe Hands · 9 biomes</span>
             </div>
             <div class="lab-card__body">
-              <p class="lab-card__kicker">Jeu 3D · vision par ordinateur</p>
+              <p class="lab-card__kicker" data-i18n="lab_car_kicker">Jeu 3D · vision par ordinateur</p>
               <h3 class="lab-card__title" id="lab-car-title">Virtual Car Game</h3>
-              <p class="lab-card__desc">Tenez un volant imaginaire devant la webcam : inclinez les mains pour tourner,
-                fermez les poings pour accélérer, serrez fort pour la nitro. Traversez savane, désert, volcan, neige et
-                ville de nuit en ramassant les pièces.</p>
+              <p class="lab-card__desc" data-i18n="lab_car_desc">Tenez un volant imaginaire devant la webcam : inclinez les mains pour tourner, fermez les poings pour accélérer, serrez fort pour la nitro. Traversez savane, désert, volcan, neige et ville de nuit en ramassant les pièces.</p>
               <ol class="lab-card__steps">
-                <li><b>1</b>Mains sur le volant</li>
-                <li><b>2</b>Poings fermés = gaz</li>
-                <li><b>3</b>Mains ouvertes = frein</li>
+                <li data-i18n-html="lab_car_s1"><b>1</b>Mains sur le volant</li>
+                <li data-i18n-html="lab_car_s2"><b>2</b>Poings fermés = gaz</li>
+                <li data-i18n-html="lab_car_s3"><b>3</b>Mains ouvertes = frein</li>
               </ol>
-              <p class="lab-card__alt mono">⌨️ Sans webcam : ← → pour tourner · ↑ accélérer · ↓ freiner · Espace nitro</p>
+              <p class="lab-card__alt mono" data-i18n="lab_car_alt">⌨️ Sans webcam : ← → pour tourner · ↑ accélérer · ↓ freiner · Espace nitro</p>
               <button class="btn btn--primary" type="button" data-lab="car" id="lab-launch-car" data-magnetic>
-                Jouer maintenant
+                <span data-i18n="lab_play">Jouer maintenant</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M7 5l12 7-12 7z" />
                 </svg>
@@ -375,8 +357,7 @@
             </div>
           </article>
         </div>
-        <p class="lab__note mono" data-reveal>🔒 Traitement 100 % local (WebAssembly + GPU) · Pas de webcam ? Mode souris ou clavier
-          disponible dans chaque démo.</p>
+        <p class="lab__note mono" data-reveal data-i18n="lab_note">🔒 Traitement 100 % local (WebAssembly + GPU) · Pas de webcam ? Mode souris ou clavier disponible dans chaque démo.</p>
       </div>
     </section>
 
@@ -385,32 +366,31 @@
       <div class="container skills__grid">
         <div>
           <header class="section__head">
-            <p class="eyebrow" data-reveal>05 — Stack technique</p>
-            <h2 class="section__title" id="skills-title" data-split>Mon arsenal</h2>
+            <p class="eyebrow" data-reveal data-i18n="skills_eyebrow">05 — Stack technique</p>
+            <h2 class="section__title" id="skills-title" data-split data-i18n="skills_title">Mon arsenal</h2>
           </header>
           <div class="skill-groups">
             <div class="skill-group" data-reveal>
-              <h3><span class="mono">01</span> Backend</h3>
-              <p>Java · Spring Boot · Spring Security · Node.js · Express · Django / DRF · FastAPI · Drizzle ORM · Prisma · Flyway</p>
+              <h3 data-i18n-html="skills_g1"><span class="mono">01</span> Backend</h3>
+              <p>Java 21 · Spring Boot · Spring Security · Node.js · Express · Django / DRF · FastAPI · Drizzle ORM · Prisma · Flyway</p>
             </div>
             <div class="skill-group" data-reveal>
-              <h3><span class="mono">02</span> Frontend &amp; Mobile</h3>
-              <p>Next.js · React · TypeScript · Tailwind CSS · PWA · Vite · Flutter / Dart · Kotlin / Jetpack Compose · React Native · Three.js · GSAP</p>
+              <h3 data-i18n-html="skills_g2"><span class="mono">02</span> Frontend &amp; Mobile</h3>
+              <p>Next.js · React 19 · TypeScript · Tailwind CSS · PWA · Vite · Flutter / Dart · Kotlin / Jetpack Compose · React Native · Three.js · GSAP</p>
             </div>
             <div class="skill-group" data-reveal>
-              <h3><span class="mono">03</span> IA &amp; Data</h3>
-              <p>MediaPipe · TensorFlow.js · OpenCV · Ollama / LLM · Scikit-learn · PostgreSQL · MySQL · Redis · SQLite</p>
+              <h3 data-i18n-html="skills_g3"><span class="mono">03</span> IA &amp; Data</h3>
+              <p>PostgreSQL (RLS) · Supabase · MySQL · Redis · SQLite / Drift · MediaPipe · TensorFlow.js · OpenCV · Ollama / LLM · Scikit-learn</p>
             </div>
             <div class="skill-group" data-reveal>
-              <h3><span class="mono">04</span> DevOps, Réseau &amp; VoIP</h3>
-              <p>Docker · AWS EC2 / S3 · Linux · Nginx · PM2 · Git · MikroTik · WireGuard · Asterisk / SIP · WebRTC ·
-                LiveKit</p>
+              <h3 data-i18n-html="skills_g4"><span class="mono">04</span> DevOps, Réseau &amp; VoIP</h3>
+              <p>Docker · AWS EC2 / S3 · Vercel · Linux · Nginx · PM2 · Git · MikroTik · WireGuard · Asterisk / SIP · WebRTC · LiveKit</p>
             </div>
           </div>
         </div>
         <div class="sphere-wrap" data-reveal>
           <div class="sphere" id="skills-sphere" aria-label="Nuage 3D de technologies" role="img"></div>
-          <p class="sphere-hint mono">↻ Bougez la souris pour faire tourner</p>
+          <p class="sphere-hint mono" data-i18n="sphere_hint">↻ Bougez la souris pour faire tourner</p>
         </div>
       </div>
     </section>
@@ -419,10 +399,9 @@
     <section class="section certs" id="certifications" aria-labelledby="certs-title">
       <div class="container">
         <header class="section__head section__head--center">
-          <p class="eyebrow" data-reveal>06 — Certifications</p>
-          <h2 class="section__title" id="certs-title" data-split>16 certifications en orbite</h2>
-          <p class="section__sub" data-reveal>Google, Meta, Amazon, IBM, HackerRank, Udemy… Chaque certificat se
-            présente à tour de rôle. Glissez pour faire tourner le globe, cliquez pour l'ouvrir.</p>
+          <p class="eyebrow" data-reveal data-i18n="certs_eyebrow">06 — Certifications</p>
+          <h2 class="section__title" id="certs-title" data-split data-i18n="certs_title">16 certifications en orbite</h2>
+          <p class="section__sub" data-reveal data-i18n="certs_sub">Google, Meta, Amazon, IBM, HackerRank, Udemy… Chaque certificat se présente à tour de rôle. Glissez pour faire tourner le globe, cliquez pour l'ouvrir.</p>
         </header>
 
         <div class="certs__layout">
@@ -461,8 +440,8 @@
               <p class="spotlight__date mono" id="spot-date">—</p>
             </div>
             <div class="spotlight__actions">
-              <button class="btn btn--primary btn--sm" id="spot-open" data-magnetic>Voir le certificat</button>
-              <a class="btn btn--ghost btn--sm" id="spot-verify" href="#" target="_blank" rel="noopener">Vérifier ↗</a>
+              <button class="btn btn--primary btn--sm" id="spot-open" data-magnetic data-i18n="cert_open">Voir le certificat</button>
+              <a class="btn btn--ghost btn--sm" id="spot-verify" href="#" target="_blank" rel="noopener" data-i18n="cert_verify">Vérifier ↗</a>
             </div>
             <div class="spotlight__progress" id="spot-progress" aria-hidden="true"></div>
             <div class="spotlight__controls">
@@ -490,11 +469,9 @@
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <div class="contact__glow" aria-hidden="true"></div>
       <div class="container contact__inner">
-        <p class="eyebrow" data-reveal>07 — Contact</p>
-        <h2 class="contact__title" id="contact-title" data-split>Construisons quelque chose<br><em>d'exceptionnel.</em>
-        </h2>
-        <p class="section__sub" data-reveal>Missions full stack, backend, applications mobiles ou projets innovants avec
-          de l'IA : je réponds rapidement.</p>
+        <p class="eyebrow" data-reveal data-i18n="contact_eyebrow">07 — Contact</p>
+        <h2 class="contact__title" id="contact-title" data-split data-i18n-html="contact_title">Construisons quelque chose<br><em>d'exceptionnel.</em></h2>
+        <p class="section__sub" data-reveal data-i18n="contact_sub">Disponible en télétravail international (GMT / UTC+0) : CDI remote, freelance ou projets full stack, IA et 3D. Réponse rapide.</p>
         <div class="contact__mail" data-reveal>
           <a href="mailto:yargajosaphat@gmail.com" class="contact__email" id="contact-email"
             data-magnetic>yargajosaphat@gmail.com</a>
@@ -530,12 +507,17 @@
               </svg>+226 53 96 75 34</a></li>
         </ul>
         <div class="contact__ctas" data-reveal>
-          <a href="assets/docs/CV-Kim-Josaphat-YARGA.pdf" class="btn btn--primary" id="contact-cv" download
+          <a href="assets/docs/CV-Kim-Josaphat-YARGA-EN.pdf" class="btn btn--primary" id="contact-cv-en" download
             data-magnetic>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" />
-            </svg>Télécharger mon CV (PDF)</a>
-          <a href="cv.html" class="btn btn--ghost" id="contact-cv-web" data-magnetic>Version web du CV</a>
+            </svg><span data-i18n="contact_cv_en">Resume English (PDF)</span></a>
+          <a href="assets/docs/CV-Kim-Josaphat-YARGA.pdf" class="btn btn--ghost" id="contact-cv" download
+            data-magnetic>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v12m0 0 5-5m-5 5-5-5M4 21h16" />
+            </svg><span data-i18n="contact_cv_fr">CV Français (PDF)</span></a>
+          <a href="cv.html" class="btn btn--ghost" id="contact-cv-web" data-magnetic data-i18n="contact_cv_web">Version web du CV</a>
         </div>
       </div>
     </section>
@@ -544,8 +526,8 @@
   <footer class="footer">
     <div class="container footer__inner">
       <span>© <span id="year">2026</span> Yempounti Kim Josaphat Geoffroi YARGA</span>
-      <span class="mono muted">Conçu &amp; codé à Bobo-Dioulasso · Three.js · Vanilla JS</span>
-      <a href="#hero" id="back-to-top" class="footer__top">Haut de page ↑</a>
+      <span class="mono muted" data-i18n-html="footer_made">Conçu &amp; codé à Bobo-Dioulasso (UTC+0) · Three.js · Vanilla JS</span>
+      <a href="#hero" id="back-to-top" class="footer__top" data-i18n="footer_top">Haut de page ↑</a>
     </div>
   </footer>
 
@@ -565,7 +547,7 @@
       <div class="lightbox__media" id="cert-dialog-media"></div>
       <footer class="lightbox__foot">
         <span class="mono muted" id="cert-dialog-meta"></span>
-        <a class="btn btn--primary btn--sm" id="cert-dialog-verify" target="_blank" rel="noopener">Vérifier
+        <a class="btn btn--primary btn--sm" id="cert-dialog-verify" target="_blank" rel="noopener" data-i18n="cert_verify_full">Vérifier
           l'authenticité ↗</a>
       </footer>
     </div>

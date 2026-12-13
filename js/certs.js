@@ -10,7 +10,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-export function initCertOrbit({ certs, onOpen }) {
+export function initCertOrbit({ certs, onOpen, getLang = () => 'fr' }) {
   const orbit = document.getElementById('orbit');
   const scene = document.getElementById('orbit-scene');
   const cardsEl = document.getElementById('orbit-cards');
@@ -136,10 +136,14 @@ export function initCertOrbit({ certs, onOpen }) {
 
   // ---------- Spotlight ----------
   let swapTimer;
-  function updateSpotlight(i) {
-    if (i === S.lastIdx) return;
+  function updateSpotlight(i, force = false) {
+    if (i === S.lastIdx && !force) return;
     S.lastIdx = i;
     const c = certs[i];
+    const lang = getLang();
+    const dateVal = (lang === 'en' && c.date_en) ? c.date_en : c.date;
+    const metaVal = (lang === 'en' && c.meta_en) ? c.meta_en : c.meta;
+    const prefix = lang === 'en' ? 'Issued · ' : 'Obtenu · ';
     spot.style.setProperty('--c', c.color);
     ui.body.classList.add('is-swapping');
     clearTimeout(swapTimer);
@@ -148,8 +152,8 @@ export function initCertOrbit({ certs, onOpen }) {
       ui.issuer.textContent = c.issuer;
       ui.platform.textContent = c.platform;
       ui.title.textContent = c.title;
-      ui.meta.textContent = c.meta;
-      ui.date.textContent = `Obtenu · ${c.date}`;
+      ui.meta.textContent = metaVal;
+      ui.date.textContent = `${prefix}${dateVal}`;
       if (c.verify) {
         ui.verify.href = c.verify;
         ui.verify.removeAttribute('aria-disabled');
@@ -160,7 +164,7 @@ export function initCertOrbit({ certs, onOpen }) {
         ui.verify.tabIndex = -1;
       }
       ui.body.classList.remove('is-swapping');
-    }, reduce ? 0 : 260);
+    }, (reduce || force) ? 0 : 260);
     segs.forEach((s, k) => {
       s.classList.toggle('is-done', k < i);
       s.classList.toggle('is-current', k === i);
@@ -343,5 +347,6 @@ export function initCertOrbit({ certs, onOpen }) {
 
   return {
     setDialogOpen(v) { S.dialogOpen = v; },
+    refreshLang() { updateSpotlight(mod(Math.round(S.progress)), true); },
   };
 }

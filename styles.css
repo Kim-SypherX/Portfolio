@@ -207,7 +207,23 @@ body::before {
 }
 .nav__links a:hover { color: var(--text); }
 .nav__links a.is-active { color: var(--text); background: rgba(255,255,255,.07); }
-.nav__actions { display: flex; align-items: center; gap: 12px; }
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px;
+  padding: 3px; border-radius: 999px;
+  border: 1px solid var(--line-2);
+  background: rgba(255,255,255,.03);
+  backdrop-filter: blur(10px);
+}
+.lang-switch__btn {
+  padding: 5px 10px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: .72rem; font-weight: 600; letter-spacing: .08em;
+  color: var(--muted); transition: color .25s, background .25s;
+}
+.lang-switch__btn:hover { color: var(--text); }
+.lang-switch__btn.is-active {
+  color: #070812; background: var(--grad);
+}
 .nav__burger { display: none; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line-2); position: relative; }
 .nav__burger span { position: absolute; left: 13px; right: 13px; height: 1.5px; background: var(--text); transition: transform .4s var(--ease), top .4s var(--ease); }
 .nav__burger span:first-child { top: 18px; }

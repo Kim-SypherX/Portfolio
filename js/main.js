@@ -1,7 +1,8 @@
 // =============================================================
-// MAIN — orchestration du portfolio
+// MAIN — orchestration du portfolio (FR / EN + ?lang=en)
 // =============================================================
 import { CERTIFICATIONS, PROJECTS, SKILL_TAGS } from './data.js';
+import { TRANSLATIONS, detectInitialLang, saveLang } from './i18n.js';
 import { initCertOrbit } from './certs.js';
 import { initSkillSphere } from './sphere.js';
 import { initLab } from './lab.js';
@@ -11,49 +12,125 @@ const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
+let currentLang = detectInitialLang();
+let activeFilter = 'all';
+const motionApi = { refresh: null };
+const rotatorApi = { reset: null };
+const orbitApi = { current: null };
+
 document.body.classList.add('is-loading');
 
+// ---------- Traduction DOM ----------
+function applyTranslations(lang, { resplit = false } = {}) {
+  const dict = TRANSLATIONS[lang] || TRANSLATIONS.fr;
+  document.documentElement.lang = lang;
+  document.title = dict.doc_title;
+
+  $$('[data-i18n]').forEach((el) => {
+    const k = el.dataset.i18n;
+    if (dict[k] === undefined) return;
+    el.textContent = dict[k];
+    if (resplit && el.hasAttribute('data-split')) {
+      splitText(el);
+      el.classList.add('is-in');
+    }
+  });
+
+  $$('[data-i18n-html]').forEach((el) => {
+    const k = el.dataset.i18nHtml;
+    if (dict[k] === undefined) return;
+    el.innerHTML = dict[k];
+    if (resplit && el.hasAttribute('data-split')) {
+      splitText(el);
+      el.classList.add('is-in');
+    }
+  });
+
+  const navCv = $('#nav-cv');
+  if (navCv) navCv.href = dict.nav_cv_href;
+
+  $$('.lang-switch__btn').forEach((b) => {
+    const active = b.dataset.lang === lang;
+    b.classList.toggle('is-active', active);
+    b.setAttribute('aria-pressed', String(active));
+  });
+}
+
 // ---------- Rendu des projets ----------
-function renderProjects() {
+function renderProjects(lang = currentLang, { revealNow = false } = {}) {
   const featured = $('#featured-projects');
   const grid = $('#grid-projects');
-  const chipLabel = { ia: 'IA', web: 'Web', mobile: 'Mobile', backend: 'Backend', '3d': '3D' };
+  const t = TRANSLATIONS[lang] || TRANSLATIONS.fr;
+  const isEn = lang === 'en';
+  const chipLabel = isEn
+    ? { ia: 'AI', web: 'Web', mobile: 'Mobile', backend: 'Backend', '3d': '3D' }
+    : { ia: 'IA', web: 'Web', mobile: 'Mobile', backend: 'Backend', '3d': '3D' };
 
-  featured.innerHTML = PROJECTS.filter((p) => p.featured).map((p, i) => `
+  const inClass = revealNow ? ' is-in' : '';
+
+  featured.innerHTML = PROJECTS.filter((p) => p.featured).map((p, i) => {
+    const kicker = (isEn && p.kicker_en) ? p.kicker_en : p.kicker;
+    const desc = (isEn && p.desc_en) ? p.desc_en : p.desc;
+    const highlights = (isEn && p.highlights_en) ? p.highlights_en : p.highlights;
+    const linkLabel = (isEn && p.linkLabel_en) ? p.linkLabel_en : (p.linkLabel || (isEn ? 'Visit site' : 'Visiter le site'));
+    return `
     <article class="fproject" style="--accent:${p.accent}" aria-labelledby="fp-${p.id}">
-      <div class="fproject__media" data-parallax data-side="${i % 2 ? 1 : -1}" data-cursor="${p.link ? 'Visiter' : 'Explorer'}">
-        <div class="fproject__img"><img src="${p.img}" alt="Visuel du projet ${p.name}" width="1200" height="896" loading="lazy" decoding="async"></div>
-        ${p.link ? `<span class="fproject__live"><span class="pulse-dot"></span>En ligne</span><a class="fproject__cover-link" href="${p.link}" target="_blank" rel="noopener" aria-label="Visiter ${p.name}"></a>` : ''}
+      <div class="fproject__media" data-parallax data-side="${i % 2 ? 1 : -1}" data-cursor="${p.link ? t.cursor_visit : t.cursor_explore}">
+        <div class="fproject__img"><img src="${p.img}" alt="${p.name}" width="1200" height="896" loading="lazy" decoding="async"></div>
+        ${p.link ? `<span class="fproject__live"><span class="pulse-dot"></span>${t.live_badge}</span><a class="fproject__cover-link" href="${p.link}" target="_blank" rel="noopener" aria-label="${linkLabel}"></a>` : ''}
         <span class="fproject__num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="fproject__chip">${p.tags.map((t) => chipLabel[t]).join(' · ')}</span>
+        <span class="fproject__chip">${p.tags.map((tag) => chipLabel[tag]).join(' · ')}</span>
       </div>
       <div class="fproject__info">
-        <p class="fproject__kicker" data-reveal>${p.kicker}</p>
-        <h3 class="fproject__name" id="fp-${p.id}" data-reveal>${p.name}</h3>
-        <p class="fproject__desc" data-reveal>${p.desc}</p>
-        <ul class="fproject__hl" data-reveal>${p.highlights.map((h) => `<li>${h}</li>`).join('')}</ul>
-        <div class="stack" data-reveal>${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
-        ${p.demo || p.link ? `<div class="fproject__actions" data-reveal>
-          ${p.demo ? `<button class="btn btn--primary" type="button" data-lab="${p.demo}" data-magnetic>Jouer maintenant ▶</button>` : ''}
-          ${p.link ? `<a class="btn btn--primary" href="${p.link}" target="_blank" rel="noopener" data-magnetic>${p.linkLabel || 'Visiter le site'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>` : ''}
+        <p class="fproject__kicker${inClass}" data-reveal>${kicker}</p>
+        <h3 class="fproject__name${inClass}" id="fp-${p.id}" data-reveal>${p.name}</h3>
+        <p class="fproject__desc${inClass}" data-reveal>${desc}</p>
+        <ul class="fproject__hl${inClass}" data-reveal>${highlights.map((h) => `<li>${h}</li>`).join('')}</ul>
+        <div class="stack${inClass}" data-reveal>${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
+        ${p.demo || p.link ? `<div class="fproject__actions${inClass}" data-reveal>
+          ${p.demo ? `<button class="btn btn--primary" type="button" data-lab="${p.demo}" data-magnetic>${t.play_now}</button>` : ''}
+          ${p.link ? `<a class="btn btn--primary" href="${p.link}" target="_blank" rel="noopener" data-magnetic>${linkLabel}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" /></svg></a>` : ''}
         </div>` : ''}
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
 
-  grid.innerHTML = PROJECTS.filter((p) => !p.featured).map((p) => `
-    <article class="pcard glass ${p.demo ? 'pcard--demo' : ''}" data-tags="${p.tags.join(' ')}" data-tilt data-reveal>
+  grid.innerHTML = PROJECTS.filter((p) => !p.featured).map((p) => {
+    const kicker = (isEn && p.kicker_en) ? p.kicker_en : p.kicker;
+    const desc = (isEn && p.desc_en) ? p.desc_en : p.desc;
+    const filteredOut = activeFilter !== 'all' && !p.tags.includes(activeFilter);
+    return `
+    <article class="pcard glass ${p.demo ? 'pcard--demo' : ''}${inClass}${filteredOut ? ' is-filtered' : ''}" data-tags="${p.tags.join(' ')}" data-tilt data-reveal>
       <div class="pcard__media ${p.img ? '' : 'pcard__media--art'}">
-        ${p.img ? `<img src="${p.img}" alt="Visuel du projet ${p.name}" loading="lazy" decoding="async" width="1200" height="750">` : `<span class="grad-text">${p.name}</span>`}
-        ${p.demo ? `<span class="pcard__live"><i></i>Jouable en live</span>` : ''}
+        ${p.img ? `<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" width="1200" height="750">` : `<span class="grad-text">${p.name}</span>`}
+        ${p.demo ? `<span class="pcard__live"><i></i>${t.playable_badge}</span>` : ''}
       </div>
       <div class="pcard__body">
-        <p class="pcard__kicker">${p.kicker}</p>
-        <h4 class="pcard__name">${p.name}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" aria-label="Visiter ${p.name}">Visiter ↗</a>` : ''}</h4>
-        <p class="pcard__desc">${p.desc}</p>
+        <p class="pcard__kicker">${kicker}</p>
+        <h4 class="pcard__name">${p.name}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener" aria-label="${p.name}">${t.visit_short}</a>` : ''}</h4>
+        <p class="pcard__desc">${desc}</p>
         <div class="stack">${p.stack.map((s) => `<span>${s}</span>`).join('')}</div>
-        ${p.demo ? `<button class="btn btn--primary btn--sm pcard__play" type="button" data-lab="${p.demo}">Tester avec ma webcam ▶</button>` : ''}
+        ${p.demo ? `<button class="btn btn--primary btn--sm pcard__play" type="button" data-lab="${p.demo}">${t.test_webcam}</button>` : ''}
       </div>
-    </article>`).join('');
+    </article>`;
+  }).join('');
+
+  bindParallaxHover();
+  motionApi.refresh?.();
+}
+
+function bindParallaxHover() {
+  if (!fine || reduce) return;
+  $$('[data-parallax]').forEach((el) => {
+    if (el._boundHover) return;
+    el._boundHover = true;
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      el._hx = ((e.clientX - r.left) / r.width - 0.5);
+      el._hy = ((e.clientY - r.top) / r.height - 0.5);
+    });
+    el.addEventListener('pointerleave', () => { el._hx = 0; el._hy = 0; });
+  });
 }
 
 // ---------- Split text 3D ----------
@@ -96,7 +173,6 @@ function splitText(root) {
 
 // ---------- Reveal au scroll ----------
 function initReveal() {
-  // Décalage en cascade entre éléments frères
   const groups = new Map();
   $$('[data-reveal]').forEach((el) => {
     const p = el.parentElement;
@@ -201,6 +277,22 @@ function initNav() {
   links.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
 }
 
+// ---------- Sélecteur de langue FR / EN ----------
+function initLangSwitch() {
+  $$('.lang-switch__btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.lang;
+      if (next === currentLang) return;
+      currentLang = next;
+      saveLang(next);
+      applyTranslations(next, { resplit: true });
+      renderProjects(next, { revealNow: true });
+      rotatorApi.reset?.();
+      orbitApi.current?.refreshLang?.();
+    });
+  });
+}
+
 // ---------- Compteurs ----------
 function initCounters() {
   const io = new IntersectionObserver((entries) => {
@@ -225,32 +317,49 @@ function initCounters() {
 // ---------- Rotateur de rôles (machine à écrire) ----------
 function initRotator() {
   const el = $('#role-rotator');
-  const words = ['plateformes full stack', 'assistants IA locaux', 'expériences 3D temps réel', 'apps mobiles Flutter', 'API Spring Boot robustes'];
-  if (reduce) return;
-  let w = 0, c = words[0].length, del = true;
-  const tick = () => {
-    const word = words[w];
-    c += del ? -1 : 1;
-    el.textContent = word.slice(0, c);
-    let delay = del ? 35 : 70;
-    if (!del && c === word.length) { del = true; delay = 2200; }
-    else if (del && c === 0) { del = false; w = (w + 1) % words.length; delay = 300; }
-    setTimeout(tick, delay);
+  const getWords = () => (TRANSLATIONS[currentLang] || TRANSLATIONS.fr).hero_rotator;
+  let w = 0, c = getWords()[0].length, del = true, timer = null;
+  el.textContent = getWords()[0];
+
+  rotatorApi.reset = () => {
+    clearTimeout(timer);
+    w = 0;
+    const first = getWords()[0];
+    c = first.length;
+    del = true;
+    el.textContent = first;
+    if (!reduce) timer = setTimeout(tick, 2400);
   };
-  setTimeout(tick, 3200);
+
+  if (reduce) return;
+  const tick = () => {
+    const words = getWords();
+    const word = words[w % words.length];
+    c += del ? -1 : 1;
+    el.textContent = word.slice(0, Math.max(0, c));
+    let delay = del ? 35 : 70;
+    if (!del && c >= word.length) { del = true; delay = 2200; }
+    else if (del && c <= 0) { del = false; w = (w + 1) % words.length; delay = 300; }
+    timer = setTimeout(tick, delay);
+  };
+  timer = setTimeout(tick, 3200);
 }
 
 // ---------- Boutons magnétiques ----------
 function initMagnetic() {
   if (!fine || reduce) return;
-  $$('[data-magnetic]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      const dx = e.clientX - (r.left + r.width / 2);
-      const dy = e.clientY - (r.top + r.height / 2);
-      el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
-    });
-    el.addEventListener('pointerleave', () => { el.style.transform = ''; });
+  document.addEventListener('pointermove', (e) => {
+    const el = e.target.closest('[data-magnetic]');
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    const dx = e.clientX - (r.left + r.width / 2);
+    const dy = e.clientY - (r.top + r.height / 2);
+    el.style.transform = `translate(${dx * 0.25}px, ${dy * 0.35}px)`;
+  });
+  document.addEventListener('pointerout', (e) => {
+    const el = e.target.closest('[data-magnetic]');
+    if (!el || el.contains(e.relatedTarget)) return;
+    el.style.transform = '';
   });
 }
 
@@ -276,17 +385,7 @@ function initTilt() {
     el.style.setProperty('--rx', '0deg');
     el.style.setProperty('--ry', '0deg');
   });
-
-  // Médias des projets vedettes : la rotation 3D au survol est appliquée
-  // par la boucle de mouvement (initMotion) via des cibles lissées.
-  $$('[data-parallax]').forEach((el) => {
-    el.addEventListener('pointermove', (e) => {
-      const r = el.getBoundingClientRect();
-      el._hx = ((e.clientX - r.left) / r.width - 0.5);
-      el._hy = ((e.clientY - r.top) / r.height - 0.5);
-    });
-    el.addEventListener('pointerleave', () => { el._hx = 0; el._hy = 0; });
-  });
+  bindParallaxHover();
 }
 
 // ---------- Smooth scroll (Lenis, amélioration progressive) ----------
@@ -300,7 +399,6 @@ async function initSmoothScroll() {
     if (document.body.classList.contains('is-loading')) lenis.stop();
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
-    // Ancres internes : défilement fluide avec compensation de la barre de nav
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
@@ -309,7 +407,7 @@ async function initSmoothScroll() {
       if (!target) return;
       e.preventDefault();
       lenis.scrollTo(target, { offset: id === '#hero' ? 0 : -64, duration: 1.6 });
-      history.replaceState(null, '', id);
+      history.replaceState(null, '', location.pathname + location.search + id);
     });
   } catch (err) {
     console.warn('Smooth scroll indisponible :', err);
@@ -321,19 +419,24 @@ function initMotion() {
   const heroContent = $('.hero__content');
   const heroStatus = $('.hero__status');
   const marquee = $('.marquee');
-  const medias = $$('[data-parallax]');
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
   const ease = (t) => 1 - Math.pow(1 - t, 3);
 
-  // Seuls les médias proches de l'écran sont calculés
   const active = new Set();
   const io = new IntersectionObserver((entries) => {
     entries.forEach((e) => (e.isIntersecting ? active.add(e.target) : active.delete(e.target)));
   }, { rootMargin: '20% 0px' });
-  medias.forEach((m) => {
-    m._hx = 0; m._hy = 0; m._cx = 0; m._cy = 0;
-    io.observe(m);
-  });
+
+  const observeMedias = () => {
+    active.clear();
+    io.disconnect();
+    $$('[data-parallax]').forEach((m) => {
+      m._hx = 0; m._hy = 0; m._cx = 0; m._cy = 0;
+      io.observe(m);
+    });
+  };
+  motionApi.refresh = observeMedias;
+  observeMedias();
 
   if (reduce) return;
 
@@ -352,7 +455,6 @@ function initMotion() {
     smx += (mx - smx) * 0.06;
     smy += (my - smy) * 0.06;
 
-    // Hero : recul 3D + fondu au scroll, inclinaison suivant la souris
     if (y < vh * 1.3 || !heroDone) {
       heroDone = y >= vh * 1.3;
       const p = clamp01(y / (vh * 0.9));
@@ -361,10 +463,8 @@ function initMotion() {
       if (heroStatus) heroStatus.style.translate = `${(smx * -24).toFixed(1)}px ${(smy * -18 - p * 60).toFixed(1)}px`;
     }
 
-    // Marquee : inclinaison selon la vitesse de défilement
     if (marquee) marquee.style.setProperty('--skew', `${Math.max(-14, Math.min(14, vel * -0.35)).toFixed(2)}deg`);
 
-    // Projets vedettes : entrée 3D + parallaxe interne + clip
     const reads = [];
     active.forEach((el) => reads.push([el, el.getBoundingClientRect()]));
     reads.forEach(([el, r]) => {
@@ -390,13 +490,12 @@ function initMotion() {
 // ---------- Filtres projets ----------
 function initFilters() {
   const btns = $$('.filter');
-  const cards = $$('.pcard');
   btns.forEach((b) => b.addEventListener('click', () => {
-    const f = b.dataset.filter;
+    activeFilter = b.dataset.filter;
     btns.forEach((x) => { x.classList.toggle('is-active', x === b); x.setAttribute('aria-pressed', String(x === b)); });
     let k = 0;
-    cards.forEach((c) => {
-      const show = f === 'all' || c.dataset.tags.split(' ').includes(f);
+    $$('.pcard').forEach((c) => {
+      const show = activeFilter === 'all' || c.dataset.tags.split(' ').includes(activeFilter);
       c.classList.toggle('is-filtered', !show);
       c.classList.remove('is-entering');
       if (show) {
@@ -422,7 +521,7 @@ function initTimeline() {
 }
 
 // ---------- Lightbox certificat ----------
-function initDialog(orbitApi) {
+function initDialog(orbitRef) {
   const dlg = $('#cert-dialog');
   const media = $('#cert-dialog-media');
   const verify = $('#cert-dialog-verify');
@@ -435,18 +534,21 @@ function initDialog(orbitApi) {
     });
   }
   dlg.addEventListener('close', () => {
-    orbitApi?.current?.setDialogOpen(false);
+    orbitRef?.current?.setDialogOpen(false);
     smooth.lenis?.start();
   });
   return (c) => {
+    const isEn = currentLang === 'en';
+    const dateVal = (isEn && c.date_en) ? c.date_en : c.date;
+    const metaVal = (isEn && c.meta_en) ? c.meta_en : c.meta;
     $('#cert-dialog-title').textContent = c.title;
     $('#cert-dialog-issuer').textContent = `${c.issuer} · ${c.platform}`;
-    $('#cert-dialog-meta').textContent = `${c.date} · ${c.meta}`;
+    $('#cert-dialog-meta').textContent = `${dateVal} · ${metaVal}`;
     media.innerHTML = c.img
-      ? `<img src="${c.img}.webp" alt="Certificat ${c.title} délivré par ${c.issuer}">`
-      : `<div class="ocard__fallback"><small>${c.issuer}</small><b>${c.title}</b><small>${c.date} — certificat vérifiable sur demande</small></div>`;
+      ? `<img src="${c.img}.webp" alt="Certificate ${c.title} — ${c.issuer}">`
+      : `<div class="ocard__fallback"><small>${c.issuer}</small><b>${c.title}</b><small>${dateVal} — ${isEn ? 'verifiable on request' : 'certificat vérifiable sur demande'}</small></div>`;
     if (c.verify) { verify.href = c.verify; verify.hidden = false; } else { verify.hidden = true; }
-    orbitApi?.current?.setDialogOpen(true);
+    orbitRef?.current?.setDialogOpen(true);
     smooth.lenis?.stop();
     dlg.showModal();
   };
@@ -457,9 +559,10 @@ function initCopy() {
   const btn = $('#copy-email');
   const toast = $('#copy-toast');
   btn.addEventListener('click', async () => {
+    const t = TRANSLATIONS[currentLang] || TRANSLATIONS.fr;
     try {
       await navigator.clipboard.writeText('yargajosaphat@gmail.com');
-      toast.textContent = 'Adresse copiée ✓';
+      toast.textContent = t.copy_ok;
     } catch {
       toast.textContent = 'yargajosaphat@gmail.com';
     }
@@ -469,11 +572,13 @@ function initCopy() {
 }
 
 // ---------- Démarrage ----------
-renderProjects();
+applyTranslations(currentLang, { resplit: false });
+renderProjects(currentLang, { revealNow: false });
 $$('[data-split]').forEach(splitText);
 $('#year').textContent = new Date().getFullYear();
 
 initNav();
+initLangSwitch();
 initCursor();
 initCounters();
 initMagnetic();
@@ -485,17 +590,14 @@ initSkillSphere($('#skills-sphere'), SKILL_TAGS);
 initSmoothScroll();
 initMotion();
 
-const orbitApi = { current: null };
 const openCert = initDialog(orbitApi);
-orbitApi.current = initCertOrbit({ certs: CERTIFICATIONS, onOpen: openCert });
+orbitApi.current = initCertOrbit({ certs: CERTIFICATIONS, onOpen: openCert, getLang: () => currentLang });
 
-// Lab interactif (Naruto / DBZ) : on fige le smooth scroll pendant la démo
 initLab({
   onOpen: () => { smooth.lenis?.stop(); document.body.classList.add('is-lab'); },
   onClose: () => { smooth.lenis?.start(); document.body.classList.remove('is-lab'); },
 });
 
-// Scène 3D chargée dynamiquement (le site reste fonctionnel si le CDN échoue)
 import('./hero3d.js')
   .then((m) => m.initHero3D($('#hero-canvas')))
   .catch((err) => console.warn('Hero 3D indisponible :', err));
